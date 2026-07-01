@@ -56,7 +56,13 @@ func (h *handler) CreateUser(c *echo.Context) error {
 		})
 	}
 
-	return c.JSON(http.StatusCreated, response)
+	// return c.JSON(http.StatusCreated, response)
+
+	return c.JSON(http.StatusCreated, httpresponse.Success{
+		Success: true,
+		Message: "User registered successfully",
+		Data:    response,
+	})
 }
 
 func (h *handler) LoginUser(c *echo.Context) error {
@@ -96,5 +102,33 @@ func (h *handler) LoginUser(c *echo.Context) error {
 		})
 	}
 
-	return c.JSON(http.StatusOK, response)
+	// return c.JSON(http.StatusOK, response)
+
+	return c.JSON(http.StatusOK, httpresponse.Success{
+		Success: true,
+		Message: "Login successful",
+		Data:    response,
+	})
+}
+
+func (h *handler) GetMe(c *echo.Context) error {
+	userID, ok := c.Get("user_id").(uint)
+	if !ok {
+		return c.JSON(http.StatusUnauthorized, httpresponse.Error{
+			Code:    http.StatusUnauthorized,
+			Message: "Cannot get user information",
+			Details: "missing user id in context",
+		})
+	}
+
+	email, _ := c.Get("user_email").(string)
+	name, _ := c.Get("user_name").(string)
+	role, _ := c.Get("user_role").(string)
+
+	return c.JSON(http.StatusOK, dto.Response{
+		ID:    userID,
+		Name:  name,
+		Email: email,
+		Role:  role,
+	})
 }

@@ -2,8 +2,11 @@ package server
 
 import (
 	"SpotSync/internal/config"
+	parkingzones "SpotSync/internal/domain/parking_zones"
 	"SpotSync/internal/domain/users"
+	"SpotSync/internal/seed"
 	"fmt"
+	"log"
 	"net/http"
 
 	"github.com/go-playground/validator/v10"
@@ -26,20 +29,32 @@ import (
 // 	"gorm.io/gorm"
 // )
 
+// type CustomValidator struct {
+// 	validator *validator.Validate
+// }
+
+// func (cv *CustomValidator) Validate(i any) error {
+// 	if err := cv.validator.Struct(i); err != nil {
+// 		// Optionally, you could return the error to give each route more control over the status code
+// 		return echo.ErrBadRequest.Wrap(err)
+// 	}
+// 	return nil
+// }
+
 type CustomValidator struct {
 	validator *validator.Validate
 }
 
 func (cv *CustomValidator) Validate(i any) error {
-	if err := cv.validator.Struct(i); err != nil {
-		// Optionally, you could return the error to give each route more control over the status code
-		return echo.ErrBadRequest.Wrap(err)
-	}
-	return nil
+	return cv.validator.Struct(i)
 }
 
 func Start(db *gorm.DB, cfg *config.Config) {
-	db.AutoMigrate(&users.User{})
+	db.AutoMigrate(&users.User{}, &parkingzones.ParkingZone{}) // Auto-migrate the User and ParkingZone models
+
+	if err := seed.SeedAdmin(db); err != nil {
+		log.Fatal(err)
+	}
 
 	e := echo.New()
 	e.Validator = &CustomValidator{validator: validator.New()}
@@ -51,6 +66,7 @@ func Start(db *gorm.DB, cfg *config.Config) {
 
 	//routes
 	users.RegisterRoutes(e, db, cfg)
+	parkingzones.RegisterRoutes(e, db, cfg)
 
 	port := fmt.Sprintf(":%s", cfg.Port)
 	if err := e.Start(port); err != nil {
