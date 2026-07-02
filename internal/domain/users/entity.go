@@ -9,7 +9,7 @@ type User struct {
 	gorm.Model
 	Name     string `json:"name" gorm:"type:varchar(100);not null"`
 	Email    string `json:"email" gorm:"type:varchar(255);uniqueIndex;not null"`
-	Role     string `json:"role" gorm:"type:varchar(20);not null;default:driver"`
+	Role     string `json:"role" gorm:"type:varchar(20);not null"`
 	Password string `json:"password" gorm:"type:varchar(100);not null"`
 }
 

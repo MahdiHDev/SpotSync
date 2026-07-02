@@ -3,6 +3,7 @@ package server
 import (
 	"SpotSync/internal/config"
 	parkingzones "SpotSync/internal/domain/parking_zones"
+	"SpotSync/internal/domain/reservations"
 	"SpotSync/internal/domain/users"
 	"SpotSync/internal/seed"
 	"fmt"
@@ -50,7 +51,7 @@ func (cv *CustomValidator) Validate(i any) error {
 }
 
 func Start(db *gorm.DB, cfg *config.Config) {
-	db.AutoMigrate(&users.User{}, &parkingzones.ParkingZone{}) // Auto-migrate the User and ParkingZone models
+	db.AutoMigrate(&users.User{}, &parkingzones.ParkingZone{}, &reservations.Reservation{}) // Auto-migrate the User and ParkingZone models
 
 	if err := seed.SeedAdmin(db); err != nil {
 		log.Fatal(err)
@@ -67,6 +68,7 @@ func Start(db *gorm.DB, cfg *config.Config) {
 	//routes
 	users.RegisterRoutes(e, db, cfg)
 	parkingzones.RegisterRoutes(e, db, cfg)
+	reservations.RegisterRoutes(e, db, cfg)
 
 	port := fmt.Sprintf(":%s", cfg.Port)
 	if err := e.Start(port); err != nil {

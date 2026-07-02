@@ -1,0 +1,337 @@
+{
+  "info": {
+    "_postman_id": "797c189c-96da-47aa-90a2-58d1e1cb9986",
+    "name": "SpotSync",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41764173"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"atif\",\n    \"email\": \"atif@gmail.com\",\n    \"password\": \"hello123\",\n    \"role\": \"driver\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{spotSync}}/api/v1/auth/register",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@spotsync.com\",\n    \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{spotSync}}/api/v1/auth/login",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get me",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"sakil@gmail.com\",\n    \"password\": \"hello123\"\n}"
+            },
+            "url": {
+              "raw": "{{spotSync}}/api/v1/auth/me",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "parking-zones",
+      "item": [
+        {
+          "name": "Create Parking Zone",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJuYW1lIjoiYWRtaW5Ac3BvdHN5bmMuY29tIiwiZW1haWwiOiJBZG1pbmlzdHJhdG9yIiwicm9sZSI6ImFkbWluIiwiaXNzIjoic3BvdHN5bmMiLCJleHAiOjE3ODMwMDMwMjAsImlhdCI6MTc4MjkxNjYyMH0.6RMgOjN9XS-L_PiEkeWm3jCCH_N6YIfeshNLo_nNy2A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Terminal 2 EV Charging\",\n    \"type\": \"ev_charging\",\n    \"total_capacity\": 20,\n    \"price_per_hour\": 5.50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{spotSync}}/api/v1/zones",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "zones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Parking Zone",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJuYW1lIjoiYWRtaW5Ac3BvdHN5bmMuY29tIiwiZW1haWwiOiJBZG1pbmlzdHJhdG9yIiwicm9sZSI6ImFkbWluIiwiaXNzIjoic3BvdHN5bmMiLCJleHAiOjE3ODMwMDMwMjAsImlhdCI6MTc4MjkxNjYyMH0.6RMgOjN9XS-L_PiEkeWm3jCCH_N6YIfeshNLo_nNy2A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Terminal 2 EV Charging\",\n  \"type\": \"general\"\n//   \"total_capacity\": 40,\n//   \"price_per_hour\": 5.60\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{spotSync}}/api/v1/zones/1",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "zones",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all Parking zone",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{spotSync}}/api/v1/zones",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "zones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all Parking zone by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{spotSync}}/api/v1/zones/2",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "zones",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete parking zone",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{spotSync}}/api/v1/zones/3",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "zones",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reserve",
+      "item": [
+        {
+          "name": "Create Reservation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zone_id\": 5,\n  \"license_plate\": \"ABC-1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{spotSync}}/api/v1/auth/reservations",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "reservations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get my reservation",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel reservation",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{spotSync}}/api/v1/reservations/4",
+              "host": [
+                "{{spotSync}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservations",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all reservation by Admin",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "spotSync",
+      "value": ""
+    }
+  ]
+}

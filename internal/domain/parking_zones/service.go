@@ -18,8 +18,6 @@ func (s *service) CreateParkingZone(req dto.CreateRequest) (*dto.Response, error
 		PricePerHour:  req.PricePerHour,
 	}
 
-	event.AvailableSpots = event.TotalCapacity
-
 	if err := s.repo.Create(&event); err != nil {
 		return nil, err
 	}
@@ -34,7 +32,18 @@ func (s *service) GetParkingZones() ([]*dto.Response, error) {
 
 	var responses []*dto.Response
 	for _, parkingZone := range parkingZones {
-		responses = append(responses, parkingZone.ToResponse())
+		// count active reservations
+		activeCount, err := s.repo.CountActiveReservations(parkingZone.ID)
+		if err != nil {
+			return nil, err
+		}
+
+		response := parkingZone.ToResponse()
+
+		// Calculate available spots dynamically
+		response.AvailableSpots = parkingZone.TotalCapacity - int(activeCount)
+
+		responses = append(responses, response)
 	}
 	return responses, nil
 }
@@ -44,7 +53,16 @@ func (s *service) GetParkingZoneByID(id uint) (*dto.Response, error) {
 	if err != nil {
 		return nil, err
 	}
-	return parkingZone.ToResponse(), nil
+
+	activeCount, err := s.repo.CountActiveReservations(parkingZone.ID)
+	if err != nil {
+		return nil, err
+	}
+
+	response := parkingZone.ToResponse()
+	response.AvailableSpots = parkingZone.TotalCapacity - int(activeCount)
+
+	return response, nil
 }
 
 func (s *service) UpdateParkingZone(id uint, req dto.UpdateRequest) (*dto.Response, error) {

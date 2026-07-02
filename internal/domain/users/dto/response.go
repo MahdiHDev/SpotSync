@@ -5,6 +5,10 @@ type Response struct {
 	Name      string `json:"name"`
 	Email     string `json:"email"`
 	Role      string `json:"role"`
-	Token     string `json:"token,omitempty"`
 	CreatedAt string `json:"created_at"`
+}
+
+type LoginResponse struct {
+	Token string   `json:"token"`
+	User  Response `json:"user"`
 }

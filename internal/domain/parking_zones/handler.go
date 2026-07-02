@@ -47,7 +47,40 @@ func (h *handler) CreateParkingZone(c *echo.Context) error {
 		})
 	}
 
+	if req == (dto.CreateRequest{}) {
+		return c.JSON(http.StatusBadRequest, httpresponse.Error{
+			Code:    http.StatusBadRequest,
+			Message: "Invalid request payload",
+			Details: "Request body is empty",
+		})
+	}
+
 	if err := c.Validate(&req); err != nil {
+
+		if validationErrors, ok := err.(validator.ValidationErrors); ok {
+
+			for _, fieldErr := range validationErrors {
+
+				fmt.Printf("%+v\n", fieldErr)
+				switch fieldErr.Field() {
+
+				case "Type":
+					return c.JSON(http.StatusBadRequest, httpresponse.Error{
+						Code:    http.StatusBadRequest,
+						Message: "Validation failed",
+						Details: "Type must be one of: general, ev_charging, or covered",
+					})
+
+				case "TotalCapacity":
+					return c.JSON(http.StatusBadRequest, httpresponse.Error{
+						Code:    http.StatusBadRequest,
+						Message: "Validation failed ",
+						Details: "Total capacity must be greater than 0",
+					})
+				}
+			}
+		}
+
 		return c.JSON(http.StatusBadRequest, httpresponse.Error{
 			Code:    http.StatusBadRequest,
 			Message: "Validation failed",
@@ -104,7 +137,7 @@ func (h *handler) GetParkingZoneByID(c *echo.Context) error {
 
 	return c.JSON(http.StatusCreated, httpresponse.Success{
 		Success: true,
-		Message: "Parking zone created successfully",
+		Message: "Parking zone retrieved successfully",
 		Data:    parkingZone,
 	})
 }
@@ -156,7 +189,7 @@ func (h *handler) UpdateParkingZone(c *echo.Context) error {
 
 		return c.JSON(http.StatusBadRequest, httpresponse.Error{
 			Code:    http.StatusBadRequest,
-			Message: "Validation failed 😞",
+			Message: "Validation failed",
 			Details: err.Error(),
 		})
 	}

@@ -14,6 +14,8 @@ type Repository interface {
 	GetByID(id uint) (*ParkingZone, error)
 	Update(parkingZone *ParkingZone) error
 	Delete(id uint) error
+
+	CountActiveReservations(zoneID uint) (int64, error)
 }
 
 type repository struct {
@@ -50,4 +52,18 @@ func (r *repository) Update(parkingZone *ParkingZone) error {
 
 func (r *repository) Delete(id uint) error {
 	return r.db.Delete(&ParkingZone{}, id).Error
+}
+
+func (r *repository) CountActiveReservations(zoneID uint) (int64, error) {
+	var count int64
+
+	err := r.db.Table("reservations").
+		Where("zone_id = ? AND status = ?", zoneID, "active").
+		Count(&count).Error
+
+	if err != nil {
+		return 0, err
+	}
+
+	return count, nil
 }
